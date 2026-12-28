@@ -1,0 +1,39 @@
+---
+import GameCards from "../../../../components/GameCards.astro";
+import Icon from "../../../../components/Icon.astro";
+import FlightDeck from "../../../../categories/numpad/altitude/FlightDeck.astro";
+import "../../../../arcade/game.css";
+import Base from "../../../../layouts/Base.astro";
+import { breadcrumbs, categoryGames } from "../../../../config";
+import { altitudeRush } from "../../../../config/games";
+
+const related = categoryGames(altitudeRush.category).filter(
+  (game) => game.id !== altitudeRush.id,
+);
+---
+
+<Base
+  title="Altitude Rush — Numpad Aviator"
+  description={altitudeRush.desc}
+  game={altitudeRush}
+  crumbs={breadcrumbs(altitudeRush.category, true, altitudeRush)}
+>
+  <h1 class="sr-only">{altitudeRush.name}</h1>
+  <FlightDeck />
+  <nav class="altitude-related" aria-label="Related games" slot="game-info">
+    <h2 class="arcade-section-title">
+      <Icon name="pad" size={22} /> More games
+    </h2>
+    <GameCards games={related} related />
+  </nav>
+</Base>
+
+<style>
+  :global(.game-viewport:has(altitude-rush-game)) {
+    height: auto;
+    grid-template-rows: auto auto;
+  }
+  .altitude-related {
+    margin: 18px 0 32px;
+  }
+</style>

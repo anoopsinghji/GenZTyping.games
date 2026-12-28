@@ -1,0 +1,74 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import NumpadDiagram from "../../components/NumpadDiagram.astro";
+import HomeGameCards from "../../home/HomeGameCards.astro";
+import "../../arcade/discovery.css";
+import {
+  categories,
+  collectionPath,
+  categoryGames,
+  breadcrumbs,
+} from "../../config";
+export const getStaticPaths = () =>
+  categories.map((category) => ({
+    params: { category: category.id },
+    props: { category },
+  }));
+const { category } = Astro.props;
+const games = categoryGames(category.id);
+---
+
+<Base
+  title={category.name}
+  description={category.description}
+  crumbs={breadcrumbs(category.id)}
+  arcade
+>
+  <article class="discovery-page numpad-overview">
+    <header class="discovery-hero numpad-hero">
+      <div class="discovery-copy">
+        <span class="discovery-badge">
+          <Icon name="keyboard" size={17} /> 10-key arcade
+        </span>
+        <h1>{category.name}</h1>
+        <p>{category.description}</p>
+        <div class="discovery-actions">
+          {games.length > 0 && (
+            <a
+              class="arcade-button lime-button"
+              href={collectionPath(category.id)}
+            >
+              <Icon name="pad" size={19} /> Browse {games.length} games{" "}
+              <Icon name="arrow" size={18} />
+            </a>
+          )}
+          <a class="arcade-button guide-button" href={category.guide.href}>
+            {category.guide.label} <Icon name="arrow" size={17} />
+          </a>
+        </div>
+      </div>
+      <div class="discovery-diagram">
+        <NumpadDiagram />
+      </div>
+    </header>
+    <section class="discovery-callout" aria-labelledby="getting-started">
+      <span class="discovery-icon">
+        <Icon name="keyboard" size={24} />
+      </span>
+      <div>
+        <h2 id="getting-started">Getting started</h2>
+        <p>{category.introduction}</p>
+      </div>
+    </section>
+    {games.length > 0 && (
+      <section class="discovery-library" aria-labelledby="overview-games">
+        <h2 id="overview-games" class="discovery-heading">
+          <Icon name="pad" size={24} /> Numpad games
+        </h2>
+        <p>{category.gameDescription}</p>
+        <HomeGameCards games={games} />
+      </section>
+    )}
+  </article>
+</Base>

@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import "../arcade/discovery.css";
+import "../arcade/info.css";
+---
+
+<Base title="Privacy and local data" arcade>
+  <article class="discovery-page site-info">
+    <header class="discovery-hero player-hero info-hero privacy-hero">
+      <div class="discovery-copy">
+        <h1>Privacy and local data</h1>
+        <p>
+          Your rounds run on your device. This arcade stores scores, recent
+          results, achievements and preferences in this browser’s local storage.
+          Clearing site data removes them. Private browsing may discard them
+          when the window closes.
+        </p>
+      </div>
+      <div class="info-emblem" aria-hidden="true">
+        <div class="info-emblem-tile">
+          <Icon name="shield" size={102} />
+        </div>
+      </div>
+    </header>
+    <div class="policy-grid">
+      <section
+        class="discovery-panel policy-card"
+        aria-labelledby="browser-requests"
+      >
+        <span class="discovery-icon">
+          <Icon name="stack" size={25} />
+        </span>
+        <h2 id="browser-requests">What leaves your browser?</h2>
+        <p>
+          Loading the site requests static files from the hosting provider. Game
+          inputs and scores stay on your device. The arcade includes no
+          analytics, advertisements or accounts.
+        </p>
+      </section>
+      <section
+        class="discovery-panel policy-card"
+        aria-labelledby="manage-data"
+      >
+        <span class="discovery-icon policy-settings">
+          <Icon name="settings" size={25} />
+        </span>
+        <h2 id="manage-data">Manage your data</h2>
+        <p>
+          Use the reset control in My Stats to erase progress and preferences on
+          this browser.
+        </p>
+        <a class="arcade-button lime-button" href="/stats/">
+          <Icon name="stats" size={20} /> My Stats{" "}
+          <Icon name="arrow" size={18} />
+        </a>
+      </section>
+    </div>
+  </article>
+</Base>

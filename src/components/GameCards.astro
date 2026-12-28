@@ -1,0 +1,63 @@
+---
+import { gamePath, type Game } from "../config";
+
+interface Props {
+  games: readonly Game[];
+  eagerFirst?: boolean;
+  related?: boolean;
+}
+const { games, eagerFirst = false, related = false } = Astro.props;
+const descriptions = {
+  "digit-strike": "Type numbers to fire at incoming targets.",
+  "number-rush": "Type numbers to race to the finish line.",
+  "digit-drop": "Clear falling blocks before they stack up.",
+  "save-the-penguin": "Type shark codes to defend the penguin.",
+  "altitude-rush": "Type flight codes and bank before the storm.",
+} as const;
+const sizes =
+  "(min-width: 1440px) 322px, (min-width: 1200px) 23vw, (min-width: 640px) 47vw, 94vw";
+---
+
+<div class:list={["cards", { "related-cards": related }]}>
+  {games.map((game, index) => {
+    const optimized = "/art/library/" + game.id;
+    return (
+      <a
+        class="game-card"
+        href={gamePath(game)}
+        aria-label={"Play " + game.name}
+        style={"--game-color:" + game.color}
+      >
+        <div class="art">
+          <img
+            loading={eagerFirst && index === 0 ? "eager" : "lazy"}
+            decoding="async"
+            src={optimized + "-384.webp"}
+            srcset={
+              optimized + "-384.webp 384w, " + optimized + "-768.webp 768w"
+            }
+            sizes={
+              related
+                ? "(min-width: 1200px) 355px, (min-width: 900px) 31vw, (min-width: 640px) 47vw, 94vw"
+                : sizes
+            }
+            width="768"
+            height="432"
+            alt=""
+          />
+        </div>
+        <div class="cardbody">
+          <h3>{game.name}</h3>
+          <p>{descriptions[game.id]}</p>
+        </div>
+      </a>
+    );
+  })}
+</div>
+<style>
+  @media (min-width: 900px) {
+    .related-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

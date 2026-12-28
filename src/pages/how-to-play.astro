@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import NumpadDiagram from "../components/NumpadDiagram.astro";
+import "../arcade/discovery.css";
+---
+
+<Base title="How to play" arcade>
+  <article class="discovery-page player-guide">
+    <header class="discovery-hero player-hero">
+      <div class="discovery-copy">
+        <span class="discovery-badge">
+          <Icon name="guide" size={17} /> Player guide
+        </span>
+        <h1>How to play</h1>
+        <p>
+          Set up your numpad, try your first round, and build speed at your own
+          pace.
+        </p>
+      </div>
+      <nav class="guide-jumps" aria-label="Guide topics">
+        <a href="#home-row">
+          <Icon name="keyboard" size={22} /> Numpad setup{" "}
+          <Icon name="arrow" size={17} />
+        </a>
+        <a href="#first-round">
+          <Icon name="play" size={22} /> Your first round{" "}
+          <Icon name="arrow" size={17} />
+        </a>
+        <a href="#practice">
+          <Icon name="stats" size={22} /> Practice{" "}
+          <Icon name="arrow" size={17} />
+        </a>
+        <a href="#daily">
+          <Icon name="clock" size={22} /> Daily challenge{" "}
+          <Icon name="arrow" size={17} />
+        </a>
+      </nav>
+    </header>
+    <section class="discovery-panel home-row-guide" aria-labelledby="home-row">
+      <div>
+        <h2 id="home-row" class="discovery-heading">
+          <Icon name="keyboard" size={24} /> Find the home row
+        </h2>
+        <ol>
+          <li>
+            Turn on <kbd>Num Lock</kbd> on your physical numeric keypad.
+          </li>
+          <li>
+            Rest your index, middle, and ring fingers on <kbd>4</kbd>,{" "}
+            <kbd>5</kbd>, and <kbd>6</kbd>. Feel for the raised mark on{" "}
+            <kbd>5</kbd> so you can find it without looking.
+          </li>
+          <li>
+            Use your thumb for <kbd>0</kbd> and your little finger for{" "}
+            <kbd>Enter</kbd>.
+          </li>
+        </ol>
+      </div>
+      <div class="discovery-diagram">
+        <NumpadDiagram />
+      </div>
+    </section>
+    <div class="guide-steps-grid">
+      <section class="discovery-panel" aria-labelledby="first-round">
+        <span class="discovery-icon" aria-hidden="true">
+          <Icon name="play" size={24} />
+        </span>
+        <h2 id="first-round">Choose your first round</h2>
+        <p>
+          In Digit Strike, Number Rush, and Digit Drop, start on Beginner for
+          single digits. Type the code in order. A mistake breaks your combo,
+          and you can continue the same code. Press <kbd>Esc</kbd> to pause.
+        </p>
+      </section>
+      <section class="discovery-panel" aria-labelledby="practice">
+        <span class="discovery-icon" aria-hidden="true">
+          <Icon name="stats" size={24} />
+        </span>
+        <h2 id="practice">Build speed and precision</h2>
+        <p>
+          Every eight completed codes introduces a harder level. Expert adds
+          decimals and Master adds operator keys to copy. Complete five
+          consecutive codes to increase your multiplier. Adaptive practice
+          repeats difficult digits and eases pressure when accuracy drops.
+        </p>
+      </section>
+      <section class="discovery-panel" aria-labelledby="daily">
+        <span class="discovery-icon" aria-hidden="true">
+          <Icon name="clock" size={24} />
+        </span>
+        <h2 id="daily">Play a daily challenge</h2>
+        <p>
+          Choose Daily challenge for the same starting level and repeatable code
+          sequence each UTC day. Choose Arcade for fresh rounds. Digit Strike
+          and Digit Drop continue as long as you survive. Number Rush has a
+          fixed finish line.
+        </p>
+      </section>
+    </div>
+    <div class="discovery-actions">
+      <a class="arcade-button lime-button" href="/#games">
+        <Icon name="pad" size={20} /> Choose a game{" "}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </article>
+</Base>

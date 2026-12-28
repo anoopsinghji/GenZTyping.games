@@ -1,0 +1,108 @@
+.arcade-cards .game-card {
+  --game-color: #7c37ce;
+  --game-edge: #591b9f;
+  --game-tint: #efe1ff;
+  --game-ink: #532184;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 24px;
+  background: var(--arcade-paper);
+  box-shadow: var(--shadow);
+  transition:
+    transform 170ms ease,
+    box-shadow 170ms ease,
+    border-color 170ms ease;
+}
+
+.arcade-cards [data-arcade-game="number-rush"] {
+  --game-color: #c42b59;
+  --game-edge: #a11f43;
+  --game-tint: #ffe4e8;
+  --game-ink: #8c2040;
+}
+
+.arcade-cards [data-arcade-game="digit-drop"] {
+  --game-color: #087b62;
+  --game-edge: #075f4c;
+  --game-tint: #d2f9e9;
+  --game-ink: #095f4c;
+}
+
+.arcade-cards [data-arcade-game="save-the-penguin"] {
+  --game-color: #086faf;
+  --game-edge: #075484;
+  --game-tint: #def3fe;
+  --game-ink: #075485;
+}
+
+.arcade-cards [data-arcade-game="altitude-rush"] {
+  --game-color: #9e5015;
+  --game-edge: #753805;
+  --game-tint: #ffefd3;
+  --game-ink: #804106;
+}
+
+.arcade-cards .cardbody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 13px 14px 17px;
+}
+
+.arcade-cards .cardbody h3 {
+  font-size: clamp(20px, 1.83vw, 25px);
+  font-weight: 750;
+}
+
+.arcade-cards .cardbody p {
+  flex: 1;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.38;
+}
+
+.game-difficulty {
+  margin: 11px 0 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--game-tint);
+  color: var(--game-ink);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.arcade-cards .game-card .card-play {
+  --button-fill: linear-gradient(
+    175deg,
+    color-mix(in srgb, var(--game-color), white 7%),
+    var(--game-color) 65%
+  );
+  --button-edge: var(--game-edge);
+  --button-ink: #fff;
+  align-self: stretch;
+  justify-content: space-between;
+  border-radius: 12px;
+  min-height: 48px;
+}
+
+.arcade-cards .card-play .button-end {
+  color: var(--game-color);
+}
+
+@media (min-width: 1024px) {
+  .arcade-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduce-motion]) .arcade-cards .game-card:hover {
+    transform: translateY(-4px);
+  }
+  :root:not([data-reduce-motion]) .arcade-cards .game-card:hover .art img {
+    transform: scale(1.045);
+  }
+}

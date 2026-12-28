@@ -1,0 +1,82 @@
+---
+import Icon from "../components/Icon.astro";
+import { gamePath, type Game } from "../config";
+import "../arcade/cards.css";
+
+interface Props {
+  games: readonly Game[];
+  eagerFirst?: boolean;
+}
+
+const { games, eagerFirst = false } = Astro.props;
+const cardDetails = {
+  "digit-strike": {
+    description: "Type numbers to fire at incoming targets.",
+    difficulty: "Easy",
+    alt: "A fighter jet firing at glowing targets in space",
+  },
+  "number-rush": {
+    description: "Type numbers to race to the finish line.",
+    difficulty: "Medium",
+    alt: "A race car speeding down a neon-lit track",
+  },
+  "digit-drop": {
+    description: "Clear falling blocks before they stack up.",
+    difficulty: "Medium",
+    alt: "Glowing blocks falling and bursting above a platform",
+  },
+  "save-the-penguin": {
+    description: "Type shark codes to defend the penguin.",
+    difficulty: "Easy",
+    alt: "A penguin on an ice floe throwing a snowball at a shark",
+  },
+  "altitude-rush": {
+    description: "Type flight codes and bank before the storm.",
+    difficulty: "Medium",
+    alt: "A propeller plane flying above a colorful landscape",
+  },
+} satisfies Record<
+  Game["id"],
+  { description: string; difficulty: string; alt: string }
+>;
+---
+
+<div class="cards arcade-cards">
+  {games.map((game, index) => {
+    const { description, difficulty, alt } = cardDetails[game.id];
+    const art = "/art/library/" + game.id;
+    return (
+      <a
+        class="game-card"
+        data-arcade-game={game.id}
+        href={gamePath(game)}
+        aria-label={"Play " + game.name}
+        aria-describedby={"home-game-" + game.id}
+      >
+        <div class="art">
+          <img
+            src={art + "-384.webp"}
+            srcset={art + "-384.webp 384w, " + art + "-768.webp 768w"}
+            sizes="(min-width: 1360px) 304px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw"
+            width="768"
+            height="432"
+            loading={eagerFirst && index === 0 ? "eager" : "lazy"}
+            decoding="async"
+            alt={alt}
+          />
+        </div>
+        <div class="cardbody">
+          <h3>{game.name}</h3>
+          <p id={"home-game-" + game.id}>{description}</p>
+          <span class="game-difficulty">{difficulty}</span>
+          <span class="card-play" aria-hidden="true">
+            Play{" "}
+            <span class="button-end">
+              <Icon name="play" size={13} />
+            </span>
+          </span>
+        </div>
+      </a>
+    );
+  })}
+</div>

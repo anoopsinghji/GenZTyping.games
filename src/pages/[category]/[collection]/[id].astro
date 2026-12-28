@@ -1,0 +1,25 @@
+---
+import GameGuide from "../../../components/GameGuide.astro";
+import Base from "../../../layouts/Base.astro";
+import NumpadCabinet from "../../../categories/numpad/Cabinet.astro";
+import "../../../arcade/game.css";
+import { cabinetGames, categoryFor, breadcrumbs } from "../../../config";
+export const getStaticPaths = () =>
+  cabinetGames.map((game) => ({
+    params: { category: game.category, collection: categoryFor(game.category).gamesSlug, id: game.id },
+    props: { game },
+  }));
+const { game } = Astro.props;
+const cabinets = { numpad: NumpadCabinet };
+const Cabinet = cabinets[game.category];
+---
+
+<Base
+  title={game.name + " — " + categoryFor(game.category).name + " game"}
+  description={game.desc}
+  game={game}
+  crumbs={breadcrumbs(game.category, true, game)}
+>
+  <Cabinet game={game} />
+  <GameGuide game={game} slot="game-info" />
+</Base>

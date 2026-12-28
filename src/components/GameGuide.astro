@@ -1,0 +1,288 @@
+---
+import GameCards from "./GameCards.astro";
+import Icon from "./Icon.astro";
+import { categoryGames, thumbnail, type Game } from "../config";
+import { gameGuides } from "../config/game-guides";
+import { levels } from "../shared/session";
+
+interface Props {
+  game: Game & { id: keyof typeof gameGuides };
+}
+const { game } = Astro.props;
+const { accent, overview, steps, faq } = gameGuides[game.id];
+const related = categoryGames(game.category).filter(
+  (item) => item.id !== game.id,
+);
+---
+
+<div class="game-guide" style={"--guide-accent:" + accent}>
+  {game.id !== "save-the-penguin" && (
+    <section class="guide-settings" aria-labelledby="game-settings">
+      <h2 id="game-settings">Game settings</h2>
+      <div class="settings">
+        <label>
+          Session
+          <select id="mode">
+            <option value="arcade">Arcade</option>
+            <option value="practice">Adaptive practice</option>
+            <option value="daily">Daily challenge</option>
+          </select>
+        </label>
+        <label>
+          Starting difficulty
+          <select id="level">
+            {levels.map((name, i) => (
+              <option value={i}>{name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </section>
+  )}
+  <section class="guide-intro" aria-labelledby="game-title">
+    <img
+      src={thumbnail(game.id)}
+      width="240"
+      height="135"
+      alt=""
+      loading="lazy"
+    />
+    <div>
+      <h1 id="game-title">{game.name}</h1>
+      <p class="genre">{game.genre}</p>
+      <p>{overview}</p>
+    </div>
+  </section>
+  <section aria-labelledby="how-to-play">
+    <h2 id="how-to-play" class="arcade-section-title">
+      <Icon name="pad" size={22} /> How to play
+    </h2>
+    <ol class="guide-steps">
+      {steps.map(([title, instruction]) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{instruction}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="guide-controls">
+      <span>
+        <kbd>Esc</kbd> Pause or resume.
+      </span>
+      {game.id !== "save-the-penguin" && (
+        <span>
+          <kbd>Numpad Enter</kbd> Resume or replay.
+        </span>
+      )}
+    </p>
+  </section>
+  <section aria-labelledby="game-faq">
+    <h2 id="game-faq" class="arcade-section-title">
+      <Icon name="guide" size={22} /> Frequently asked questions
+    </h2>
+    <div class="guide-faq">
+      {faq.map(([question, answer]) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <nav aria-label="Related games">
+    <h2 class="arcade-section-title">
+      <Icon name="pad" size={22} /> More games
+    </h2>
+    <GameCards games={related} related />
+  </nav>
+</div>
+<style>
+  .game-guide {
+    --guide-ink: var(--game-ink);
+    display: grid;
+    gap: clamp(25px, 4vw, 48px);
+    margin: 8px auto 44px;
+  }
+  .guide-intro {
+    display: grid;
+    grid-template-columns: minmax(130px, 220px) minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 32px);
+    align-items: center;
+    padding: clamp(16px, 3vw, 32px);
+    border: var(--border);
+    border-top-color: color-mix(in srgb, var(--guide-accent), #d8c1a3 44%);
+    border-radius: 23px;
+    background: var(--game-paper);
+    box-shadow: var(--game-soft-shadow);
+  }
+  .guide-intro img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 15px;
+  }
+  h1 {
+    font-size: clamp(26px, 4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    font-weight: 750;
+  }
+  h2 {
+    margin-bottom: 12px;
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 720;
+    letter-spacing: -0.028em;
+  }
+  h3 {
+    color: var(--arcade-lilac-ink);
+    font-weight: 710;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .genre {
+    font: 13px var(--mono);
+    color: var(--guide-ink);
+    margin: 6px 0 10px;
+  }
+  p {
+    max-width: 68ch;
+    font-size: 15px;
+  }
+  .guide-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: guide;
+  }
+  .guide-steps li {
+    --step-fill: #7546d6;
+    counter-increment: guide;
+    position: relative;
+    padding: 17px 16px 17px 53px;
+    border: var(--border);
+    border-radius: 20px;
+    background: var(--game-paper);
+    box-shadow: var(--game-soft-shadow);
+  }
+  .guide-steps li:nth-child(2) {
+    --step-fill: #578014;
+  }
+  .guide-steps li:nth-child(3) {
+    --step-fill: #ba3676;
+  }
+  .guide-steps li::before {
+    content: counter(guide);
+    position: absolute;
+    inset: 17px auto auto 13px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--step-fill);
+    box-shadow:
+      inset 0 2px #ffffff45,
+      0 2px #35205526;
+    font: 750 16px var(--font);
+  }
+  .guide-controls {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .guide-controls span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: var(--border);
+    border-radius: 12px;
+    background: var(--game-paper);
+    box-shadow: 0 2px 0 #684b1818;
+  }
+  kbd {
+    color: var(--fg);
+    border: var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font: 12px var(--mono);
+  }
+  .guide-faq {
+    border: var(--border);
+    border-radius: 20px;
+    background: var(--game-paper);
+    box-shadow: var(--game-soft-shadow);
+  }
+  details + details {
+    border-top: var(--border);
+  }
+  summary {
+    min-height: 44px;
+    padding: 13px 16px;
+    font-weight: 650;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: none;
+    margin-top: 6px;
+    border: solid var(--guide-ink);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  details[open] summary::after {
+    transform: rotate(225deg);
+  }
+  details p {
+    padding: 0 16px 14px 32px;
+  }
+  .guide-settings .settings {
+    margin: 0;
+  }
+  .guide-settings label {
+    display: grid;
+  }
+  .guide-settings {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 12px 16px;
+    border: var(--border);
+    border-radius: 20px;
+    background: var(--game-paper);
+    box-shadow: var(--game-soft-shadow);
+  }
+  .guide-settings h2 {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+  .guide-settings select {
+    border-radius: 10px;
+    background: var(--arcade-field);
+    font-weight: 650;
+  }
+  @media (max-width: 760px) {
+    .guide-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .guide-intro {
+      grid-template-columns: 1fr;
+    }
+    .guide-intro img {
+      max-width: 220px;
+    }
+  }
+</style>

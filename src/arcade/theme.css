@@ -1,0 +1,221 @@
+:root.arcade-theme {
+  color-scheme: light;
+  --bg: #fff5e5;
+  --surface: #fffcf6;
+  --panel: #f0f7dd;
+  --edge: #e9dfcf;
+  --fg: #171936;
+  --muted: #474762;
+  --accent: #456b0a;
+  --lime: #c5f55b;
+  --home-yellow: #ffe278;
+  --header: 60px;
+  --shadow: 0 6px 18px #5f431412;
+  --arcade-paper: #fffdf8;
+  --arcade-raised: #fff;
+  --arcade-inset: #fff4e2;
+  --arcade-field: #f7f2e7;
+  --arcade-lilac-surface: #f4eeff;
+  --arcade-lilac-ink: #4c3377;
+  --arcade-warn-ink: #a63c0d;
+  --arcade-success-surface: #f1ffe0;
+  --arcade-alert-surface: #fff0f2;
+  --arcade-sky-top: #d3f4ff;
+  --arcade-sky-mid: #a5e3ff;
+  --arcade-sky-bottom: #78cffa;
+  --arcade-sky-glow: #e7f8ff;
+  --arcade-sky-edge: #88d4fb;
+  --arcade-sky-ink: #273756;
+  --arcade-cloud-opacity: 0.78;
+  scroll-padding-top: calc(var(--header) + 30px);
+}
+
+:root.arcade-theme[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141627;
+  --surface: #20243b;
+  --panel: #2b3350;
+  --edge: #424b69;
+  --fg: #f6f4ff;
+  --muted: #c0c7db;
+  --accent: #c5f55b;
+  --lilac: #d0b7ff;
+  --shadow: 0 7px 22px #02041360;
+  --arcade-paper: #20243b;
+  --arcade-raised: #282e48;
+  --arcade-inset: #292f49;
+  --arcade-field: #191e33;
+  --arcade-lilac-surface: #2e2848;
+  --arcade-lilac-ink: #dccbff;
+  --arcade-warn-ink: #ffbc85;
+  --arcade-success-surface: #2d3f2b;
+  --arcade-alert-surface: #47283b;
+  --arcade-sky-top: #315987;
+  --arcade-sky-mid: #233d65;
+  --arcade-sky-bottom: #182848;
+  --arcade-sky-glow: #789fdf63;
+  --arcade-sky-edge: #5678aa;
+  --arcade-sky-ink: #e3efff;
+  --arcade-cloud-opacity: 0.23;
+}
+
+.theme-sun,
+:root[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-sun {
+  display: block;
+}
+
+.arcade-theme .shell {
+  width: min(1280px, calc(100% - var(--pad) * 2));
+}
+
+.arcade-theme .brand {
+  min-height: 44px;
+  font-weight: 750;
+}
+
+.arcade-theme .brand b {
+  color: var(--accent);
+}
+
+.arcade-theme .mainnav > a,
+.arcade-theme .navgroup > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--arcade-raised);
+}
+
+.arcade-theme .mainnav > a:hover,
+.arcade-theme .navgroup[open] > summary {
+  background: var(--panel);
+}
+
+.arcade-theme .mainnav > a[aria-current="page"],
+.arcade-theme .navgroup[data-current] > summary {
+  background: var(--lime);
+  border-color: #abc949;
+  color: var(--ink);
+}
+
+.arcade-theme .iconbtn,
+.arcade-theme .mobile-switch summary {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--arcade-raised);
+}
+
+.arcade-theme .iconbtn[aria-pressed="true"] {
+  background: var(--panel);
+  border-color: var(--edge);
+  color: var(--accent);
+}
+
+.arcade-theme .dropdown a {
+  min-height: 44px;
+}
+
+.arcade-theme footer {
+  background: var(--surface);
+}
+.arcade-theme .foot {
+  padding-block: 10px;
+}
+.arcade-theme .foot > div {
+  flex-wrap: wrap;
+}
+.arcade-theme .foot > div a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .arcade-theme .navgroup > summary {
+    justify-content: space-between;
+  }
+  .arcade-theme .dropdown {
+    margin-block: 5px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root.arcade-theme {
+    --pad: 12px;
+  }
+  .arcade-theme .brand {
+    gap: 4px;
+    font-size: clamp(15px, 5.2vw, 21px);
+  }
+}
+
+.arcade-button,
+.arcade-cards .card-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: var(--button-fill);
+  color: var(--button-ink, var(--ink));
+  font-size: 16px;
+  font-weight: 750;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 2px 0 #ffffff60,
+    0 4px 0 var(--button-edge);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.lime-button {
+  --button-fill: linear-gradient(#d6ff70, #b6eb43);
+  --button-edge: #72a620;
+  border-color: #a6ca40;
+}
+
+.guide-button {
+  --button-fill: linear-gradient(var(--arcade-raised), var(--arcade-paper));
+  --button-edge: var(--arcade-sky-edge);
+  --button-ink: var(--fg);
+  border-color: var(--edge);
+}
+
+.button-end {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: inherit;
+}
+
+.lime-button .button-end {
+  background: #e8ffa6;
+}
+.arcade-button:hover {
+  filter: brightness(1.05);
+}
+.arcade-button:active,
+.arcade-cards .game-card:active .card-play {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 #ffffff60,
+    0 1px 0 var(--button-edge);
+}

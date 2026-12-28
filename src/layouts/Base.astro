@@ -1,0 +1,129 @@
+---
+import "../styles.css";
+import "../arcade/theme.css";
+import Brand from "../components/Brand.astro";
+import Header from "../components/Header.astro";
+import { brand, site, type Crumb } from "../config";
+import { defaults, storageKey } from "../storage";
+const {
+  title,
+  description = site.description,
+  crumbs = [] as Crumb[],
+  game,
+  arcade = false,
+  noIndex = false,
+} = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-theme={defaults.light ? "light" : "dark"}
+  class:list={{ "arcade-theme": arcade || game, "arcade-game": game }}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline define:vars={{ storageKey }}>
+      try {
+        const profile = JSON.parse(localStorage.getItem(storageKey));
+        if (
+          profile?.version === 1 &&
+          typeof profile.prefs?.light === "boolean"
+        ) {
+          document.documentElement.dataset.theme = profile.prefs.light
+            ? "light"
+            : "dark";
+        }
+      } catch {}
+    </script>
+    <title>{title} · {brand}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={arcade || game ? "#fff5e5" : "#f5f5ef"} />
+    <meta property="og:title" content={title + " · " + brand} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <meta property="og:site_name" content={brand} />
+    {crumbs.length > 0 && Astro.site && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map((c: Crumb, i: number) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.label,
+            item: new URL(c.path, Astro.site).href,
+          })),
+        })}
+      />
+    )}
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    {game && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "VideoGame",
+          name: game.name,
+          description: game.desc,
+          gamePlatform: "Web browser",
+          applicationCategory: "Game",
+          isAccessibleForFree: true,
+        })}
+      />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class:list={["shell", { "game-main": game }]}>
+      <div class={game ? "game-viewport" : "contents"}>
+        {crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" class="crumbs">
+            <ol>
+              {crumbs.map((c: Crumb, i: number) => (
+                <li>
+                  {i === crumbs.length - 1 ? (
+                    <span aria-current="page">{c.label}</span>
+                  ) : (
+                    <a href={c.path}>{c.label}</a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <slot />
+      </div>
+      <slot name="game-info" />
+    </main>
+    <footer>
+      <div class="shell foot">
+        <Brand />
+        <div>
+          {site.pages
+            .filter((page) => page.footer)
+            .map((page) => (
+              <a href={page.path}>{page.label}</a>
+            ))}
+        </div>
+      </div>
+    </footer>
+    <script>
+      import "../site";
+      import "../navigation";
+    </script>
+  </body>
+</html>

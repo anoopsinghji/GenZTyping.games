@@ -1,0 +1,61 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import HomeGameCards from "../../../home/HomeGameCards.astro";
+import "../../../arcade/discovery.css";
+import { categories, categoryGames, breadcrumbs } from "../../../config";
+export const getStaticPaths = () =>
+  categories
+    .filter((c) => categoryGames(c.id).length)
+    .map((category) => ({
+      params: { category: category.id, collection: category.gamesSlug },
+      props: { category },
+    }));
+const { category } = Astro.props;
+const games = categoryGames(category.id);
+---
+
+<Base
+  title={category.name + " games"}
+  description={category.gameDescription}
+  crumbs={breadcrumbs(category.id, true)}
+  arcade
+>
+  <article class="discovery-page numpad-collection">
+    <header class="discovery-hero collection-hero">
+      <div class="discovery-copy">
+        <span class="discovery-badge">
+          <Icon name="pad" size={17} /> 10-key game library
+        </span>
+        <h1>{category.name} games</h1>
+        <p>{category.gameDescription}</p>
+        <div class="discovery-actions">
+          <a class="arcade-button lime-button" href="#numpad-games">
+            <Icon name="play" size={16} /> Choose a game{" "}
+            <Icon name="down" size={18} />
+          </a>
+          <a class="arcade-button guide-button" href={category.guide.href}>
+            {category.guide.label} <Icon name="arrow" size={17} />
+          </a>
+        </div>
+      </div>
+      <div class="collection-art" aria-hidden="true">
+        {games.slice(0, 3).map((game) => (
+          <img
+            src={`/art/library/${game.id}-384.webp`}
+            alt=""
+            width="384"
+            height="216"
+            decoding="async"
+          />
+        ))}
+      </div>
+    </header>
+    <section class="discovery-library" aria-labelledby="numpad-games">
+      <h2 id="numpad-games" class="discovery-heading">
+        <Icon name="pad" size={24} /> Game library
+      </h2>
+      <HomeGameCards games={games} eagerFirst />
+    </section>
+  </article>
+</Base>

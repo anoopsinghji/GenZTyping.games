@@ -1,0 +1,359 @@
+.page {
+  margin: 32px auto;
+  max-width: 900px;
+}
+.page h1 {
+  font-size: clamp(36px, 6vw, 62px);
+  line-height: 1.1;
+  margin: 12px 0;
+}
+.page h2 {
+  margin: 25px 0 8px;
+}
+.page ul {
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--muted);
+}
+.settings,
+.statsgrid,
+.hud,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.settings {
+  margin: 14px 0;
+}
+.settings label,
+.stat {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+}
+select,
+.stat,
+.settingbox {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+.stat strong {
+  font-size: 22px;
+  color: white;
+}
+.arena {
+  position: relative;
+  overflow: hidden;
+  background: #101820;
+  border: 1px solid var(--edge);
+  width: 100%;
+  aspect-ratio: 2/1;
+  min-height: 310px;
+}
+.arena:focus {
+  outline: 1px solid var(--mint);
+}
+#surface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+#surface canvas {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+.cover,
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 20px;
+}
+.cover {
+  background-size: cover;
+  background-position: center;
+}
+.overlay {
+  background: #0c1018e8;
+  overflow: auto;
+}
+.overlay h2,
+.cover h2 {
+  font-size: 32px;
+  margin: 0;
+  color: white;
+}
+.cover p,
+.overlay p {
+  max-width: 52ch;
+  color: #e1e2e4;
+}
+.arena:fullscreen {
+  aspect-ratio: auto;
+}
+.hud {
+  justify-content: space-between;
+  font: 12px var(--mono);
+  color: var(--mint);
+  margin: 14px 0;
+}
+.actions {
+  margin: 12px 0;
+  align-items: center;
+}
+.actions a,
+.textlink {
+  color: var(--mint);
+}
+.notice {
+  min-height: 24px;
+  color: #ffce9a;
+  font-size: 14px;
+}
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 20px;
+  font-size: 13px;
+}
+.results b {
+  display: block;
+  font: 600 18px var(--mono);
+  color: var(--mint);
+}
+.smallnote {
+  font-size: 13px;
+}
+.statlist {
+  display: grid;
+  gap: 8px;
+}
+.statlist li {
+  padding: 5px;
+}
+.device-note {
+  display: none;
+}
+.crumbs {
+  margin: 22px 0 0;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+}
+.crumbs a:hover {
+  color: var(--mint);
+}
+.category-heading {
+  margin: 24px 0;
+}
+.category-heading h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: -0.05em;
+  font-weight: 720;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+/* Keep the playable screen inside the space left by the sticky masthead.
+   The optional guide and related games follow in normal document flow. */
+.shell.game-main {
+  width: min(1360px, calc(100% - 2 * var(--pad)));
+}
+.game-viewport {
+  height: min(calc(100vh - var(--header)), calc(50vw + 184px));
+  height: min(calc(100dvh - var(--header)), calc(50vw + 184px));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 0 12px;
+}
+.game-viewport .crumbs {
+  margin: 0;
+  font-size: 11px;
+}
+.play-cabinet,
+.play-console {
+  display: grid;
+  min-height: 0;
+}
+.play-cabinet {
+  grid-template-rows: minmax(0, 1fr);
+}
+.cabinet-controls {
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.play-cabinet:has(#pause:not(:disabled)) .session-settings-link { display:none; }
+.cabinet-controls .actions { flex-wrap:wrap; }
+.play-console {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+.play-console .hud {
+  margin: 0;
+  padding: 9px 16px;
+  border-radius: 0;
+  gap: 4px 12px;
+  background: var(--surface);
+  align-items: center;
+}
+.play-console .arena {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-block: var(--border);
+  border-radius: 0;
+}
+.play-console .arena:focus {
+  outline-offset: -2px;
+}
+.play-console #surface {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.play-console .cover {
+  padding: 14px;
+  gap: 6px;
+}
+.play-console .cover h2 {
+  font-size: clamp(27px, 3.7vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  font-weight: 740;
+  text-shadow: 0 2px 15px #0008;
+}
+.play-console .cover p {
+  font-weight: 550;
+}
+.play-console .keypad-hint {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font: 12px var(--mono);
+  color: #e3dfea;
+}
+.play-console .cover .primary {
+  margin-top: 10px;
+}
+.cabinet-controls {
+  padding: 6px 12px;
+}
+.cabinet-controls .actions {
+  margin: 0;
+  gap: 8px;
+}
+.cabinet-controls .actions .secondary {
+  padding: 6px 12px;
+  min-height: 32px;
+}
+.cabinet-controls .actions a {
+  font-size: 12px;
+}
+.cabinet-controls .notice {
+  min-height: 0;
+  font: 12px/1.4 var(--mono);
+}
+.play-console .overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px;
+}
+.play-console .overlay h2 {
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.play-console .results {
+  min-height: 0;
+  overflow: auto;
+  max-width: 100%;
+  line-height: 1.25;
+}
+.play-console .overlay .primary {
+  margin-top: 6px;
+  flex: none;
+}
+@media (max-width: 860px) {
+  .game-viewport {
+    height: min(calc(100dvh - var(--header)), calc(50vw + 210px));
+  }
+}
+@media (max-width: 620px) {
+  .shell.game-main {
+    width: calc(100% - 20px);
+  }
+  .game-viewport {
+    height: min(calc(100dvh - var(--header)), 620px);
+    gap: 6px;
+  }
+  .play-console .hud {
+    font-size: 10px;
+    padding: 7px 9px;
+    justify-content: start;
+  }
+  .cabinet-controls {
+    display: grid;
+    gap: 4px;
+  }
+  .cabinet-controls .notice {
+    min-height: 17px;
+    font-size: 11px;
+  }
+  .cabinet-controls .actions {
+    gap: 6px;
+  }
+  .cabinet-controls .actions .secondary {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .game-viewport {
+    height: calc(100dvh - var(--header));
+    padding: 3px 0;
+    gap: 2px;
+  }
+  .play-cabinet {
+    gap: 3px;
+  }
+  .play-console .hud {
+    padding-block: 3px;
+  }
+  .cabinet-controls {
+    padding-block: 2px;
+  }
+  .play-console .cover h2,
+  .play-console .overlay h2 {
+    font-size: 22px;
+  }
+  .play-console .cover {
+    gap: 2px;
+  }
+  .play-console .cover .primary {
+    margin-top: 3px;
+  }
+}

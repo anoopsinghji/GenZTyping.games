@@ -1,0 +1,353 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { games, gamePath } from "../config";
+import { defaults } from "../storage";
+import "../stats/dashboard.css";
+const prefs = [
+  { id: "effects", title: "Game volume", value: defaults.effects },
+  { id: "ui", title: "Interface volume", value: defaults.ui },
+  { id: "intensity", title: "Effect intensity", value: defaults.intensity },
+];
+const medals = [
+  { label: "First round", icon: "star", color: "gold" },
+  { label: "Clean sweep", icon: "check", color: "teal" },
+  { label: "Chain reaction", icon: "bolt", color: "purple" },
+  { label: "Arcade explorer", icon: "pad", color: "orange" },
+];
+---
+
+<Base
+  title="My Stats"
+  description="Review your GenZTyping personal bests, recent rounds, and typing progress saved in this browser."
+  arcade
+>
+  <article class="stats-dashboard">
+    <header class="stats-header">
+      <div class="stats-hero-art" aria-hidden="true">
+        <span class="hero-key">7</span>
+        <span class="hero-key hero-key-star">★</span>
+        <span class="hero-star hero-star-purple">★</span>
+        <span class="hero-star hero-star-gold">★</span>
+        <span class="hero-star hero-star-small">★</span>
+        <span class="hero-confetti"></span>
+      </div>
+      <div>
+        <h1>My Stats</h1>
+        <p>Track your progress and personal bests in this browser.</p>
+      </div>
+      <div class="stats-header-actions">
+        <a class="secondary" href="#settings">
+          <Icon name="settings" size={20} /> Settings
+        </a>
+        <a class="primary" href="/#games">
+          Play a game{" "}
+          <span class="stats-button-icon">
+            <Icon name="arrow" size={20} />
+          </span>
+        </a>
+      </div>
+    </header>
+    <p class="stats-message" id="stats-storage" role="status" hidden></p>
+    <noscript>
+      <p class="stats-message">
+        Enable JavaScript to read your saved stats and settings.
+      </p>
+    </noscript>
+
+    <dl id="summary" class="stats-overview" aria-label="Lifetime overview">
+      <div>
+        <dt>
+          <span class="metric-icon">
+            <Icon name="pad" size={30} />
+          </span>
+          Rounds completed
+        </dt>
+        <dd id="stats-rounds">&mdash;</dd>
+        <dd class="metric-note">Across all games</dd>
+      </div>
+      <div>
+        <dt>
+          <span class="metric-icon">
+            <Icon name="keyboard" size={30} />
+          </span>
+          Correct keystrokes
+        </dt>
+        <dd id="stats-correct">&mdash;</dd>
+        <dd class="metric-note">Across completed rounds</dd>
+      </div>
+      <div>
+        <dt>
+          <span class="metric-icon">
+            <Icon name="cross" size={30} />
+          </span>
+          Overall accuracy
+        </dt>
+        <dd id="stats-accuracy">&mdash;</dd>
+        <dd class="metric-note">Correct keys as a share of all attempts</dd>
+      </div>
+    </dl>
+
+    <div class="stats-main-grid">
+      <section
+        class="stats-panel stats-progress"
+        aria-labelledby="progress-title"
+      >
+        <div class="stats-panel-head">
+          <div>
+            <h2 id="progress-title">Progress</h2>
+            <p>Saved rounds in play order, oldest to newest.</p>
+          </div>
+          <div class="stats-filters">
+            <div>
+              <label for="stats-game">Game</label>
+              <select id="stats-game">
+                {games.map((game) => (
+                  <option value={game.id}>{game.name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label for="stats-metric">Metric</label>
+              <select id="stats-metric">
+                <option value="score">Score</option>
+                <option value="accuracy">Accuracy</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="stats-empty" id="progress-empty">
+          <span class="empty-icon">
+            <Icon name="stats" size={23} />
+          </span>
+          <p id="progress-note" role="status">
+            Finish a round to start tracking your progress.
+          </p>
+          <a id="progress-play" href={gamePath(games[0])}>
+            Play {games[0].name} &rarr;
+          </a>
+        </div>
+        <figure id="progress-content" aria-labelledby="chart-caption" hidden>
+          <div class="stats-chart-frame">
+            <p id="chart-caption" role="status"></p>
+            <div class="stats-chart" aria-hidden="true">
+              <div class="chart-axis" id="chart-axis"></div>
+              <div class="chart-plot">
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="chart-shade"
+                      x2="0"
+                      y2="1"
+                      x1="0"
+                      y1="0"
+                    >
+                      <stop class="chart-shade-top" offset="0%" />
+                      <stop class="chart-shade-bottom" offset="100%" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    class="chart-gridlines"
+                    d="M0 4H100M0 27H100M0 50H100M0 73H100M0 96H100"
+                    vector-effect="non-scaling-stroke"
+                  />
+                  <path id="chart-area" fill="url(#chart-shade)" />
+                  <path id="chart-line" vector-effect="non-scaling-stroke" />
+                </svg>
+                <div id="chart-dots"></div>
+              </div>
+              <div class="chart-time">
+                <span id="chart-first"></span>
+                <span id="chart-last"></span>
+              </div>
+            </div>
+          </div>
+          <details class="chart-data">
+            <summary>View chart data</summary>
+            <table>
+              <caption class="sr-only" id="chart-table-title">
+                Recorded results
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Mode</th>
+                  <th scope="col" id="chart-value-title">
+                    Score
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="chart-rows"></tbody>
+            </table>
+          </details>
+        </figure>
+      </section>
+
+      <section
+        class="stats-panel stats-activity"
+        aria-labelledby="activity-title"
+      >
+        <div class="stats-panel-head">
+          <div>
+            <h2 id="activity-title">Recent activity</h2>
+            <p>Your latest completed rounds.</p>
+          </div>
+        </div>
+        <div class="stats-empty" id="history-empty">
+          <span class="empty-icon">
+            <Icon name="stats" size={22} />
+          </span>
+          <p id="history-note">Your completed rounds will appear here.</p>
+        </div>
+        <ol
+          id="history"
+          class="stats-history"
+          aria-label="Completed rounds"
+          tabindex="0"
+          hidden
+        ></ol>
+        <button
+          type="button"
+          id="history-more"
+          class="secondary"
+          aria-controls="history"
+          aria-expanded="false"
+          hidden
+        >
+          Show all rounds
+        </button>
+      </section>
+    </div>
+
+    <section class="stats-games" aria-labelledby="bests-title">
+      <h2 id="bests-title">Your games</h2>
+      <p>Personal bests and results from your saved rounds.</p>
+      <div id="bests" class="stats-game-grid">
+        {games.map((game) => (
+          <article
+            class="stats-game"
+            data-stats-game={game.id}
+            data-stats-tint={game.id}
+          >
+            <div class="stats-game-art">
+              <img
+                src={"/art/library/" + game.id + "-384.webp"}
+                width="384"
+                height="216"
+                loading="lazy"
+                alt=""
+              />
+            </div>
+            <div class="stats-game-body">
+              <h3>{game.name}</h3>
+              <dl>
+                <div>
+                  <dt>Personal best</dt>
+                  <dd data-stat="best">&mdash;</dd>
+                </div>
+                <div>
+                  <dt>Saved rounds</dt>
+                  <dd data-stat="rounds">&mdash;</dd>
+                </div>
+                <div>
+                  <dt>
+                    {game.id === "number-rush"
+                      ? "Fastest race"
+                      : "Latest score"}
+                  </dt>
+                  <dd data-stat="latest">&mdash;</dd>
+                </div>
+              </dl>
+              <p data-stat="note">No rounds saved yet.</p>
+              <a
+                class="stats-play"
+                href={gamePath(game)}
+                aria-label={"Play " + game.name}
+              >
+                Play{" "}
+                <span class="stats-button-icon">
+                  <Icon name="play" size={14} />
+                </span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <div class="stats-bottom-grid">
+      <section
+        class="stats-panel stats-achievements"
+        aria-labelledby="milestones-title"
+      >
+        <h2 id="milestones-title">Achievements</h2>
+        <ul id="achievements" class="stats-milestones" hidden></ul>
+        <template id="stats-medals">
+          {medals.map(({ label, icon, color }) => (
+            <span
+              class="stats-medal"
+              data-medal={label}
+              data-medal-color={color}
+              aria-hidden="true"
+            >
+              <span class="stats-medal-face">
+                <Icon name={icon} size={28} />
+              </span>
+            </span>
+          ))}
+        </template>
+        <p id="achievement-empty">
+          Finish a round to earn your first achievement.
+        </p>
+      </section>
+
+      <section class="stats-panel stats-settings" aria-labelledby="settings">
+        <div class="stats-panel-head">
+          <div>
+            <h2 id="settings">Audio &amp; effects</h2>
+            <p>These settings apply across GenZTyping.</p>
+          </div>
+        </div>
+        <fieldset
+          class="stats-pref-grid"
+          id="stats-preferences"
+          aria-label="Audio and effects preferences"
+        >
+          {prefs.map(({ id, title, value }) => (
+            <label class="stats-pref">
+              <span>{title}</span>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step=".05"
+                id={id}
+                value={value}
+              />
+              <span class="pref-value" data-pref-output={id} aria-hidden="true">
+                {Math.round(value * 100)}%
+              </span>
+            </label>
+          ))}
+          <label class="stats-motion">
+            <input id="motion" type="checkbox" />
+            <span>Reduce motion</span>
+          </label>
+        </fieldset>
+        <div class="stats-reset">
+          <button type="button" id="reset" class="secondary">
+            Reset local data
+          </button>
+          <p id="settings-status" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </article>
+  <script>
+    import "../stats/dashboard";
+  </script>
+</Base>

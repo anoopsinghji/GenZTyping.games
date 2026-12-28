@@ -1,0 +1,393 @@
+.arcade-theme:has(.discovery-page) body {
+  background-image:
+    radial-gradient(
+      ellipse at 79% 6%,
+      color-mix(in srgb, #c19aff 21%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(circle at 40px 23px, #a8da704d 2px, transparent 3px),
+    radial-gradient(circle at 75px 90px, #a486ed41 2px, transparent 3px);
+  background-size:
+    auto,
+    211px 157px,
+    265px 239px;
+}
+
+.arcade-theme:has(.discovery-page) .crumbs {
+  margin-top: 15px;
+  font: 650 13px/1.45 var(--font);
+}
+
+.discovery-page {
+  display: grid;
+  gap: clamp(18px, 2vw, 28px);
+  margin: 15px 0 42px;
+}
+
+.discovery-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3.1vw, 46px);
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(21px, 4.1vw, 56px);
+  border: 1px solid var(--arcade-sky-edge);
+  border-radius: clamp(23px, 3vw, 34px);
+  background:
+    radial-gradient(
+      ellipse at 83% 20%,
+      var(--arcade-sky-glow),
+      transparent 55%
+    ),
+    linear-gradient(
+      155deg,
+      var(--arcade-sky-top),
+      var(--arcade-sky-mid) 57%,
+      var(--arcade-sky-bottom)
+    );
+  color: var(--fg);
+  box-shadow:
+    var(--shadow),
+    inset 0 2px #fff5;
+}
+
+.discovery-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(circle, #fff8 1px, transparent 2px) 12px 15px /
+    55px 61px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  content: "";
+}
+
+.discovery-copy {
+  min-width: 0;
+}
+
+.discovery-hero h1 {
+  margin-block: 13px 12px;
+  font-size: clamp(39px, 6vw, 84px);
+  font-weight: 750;
+  line-height: 0.97;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.discovery-hero p {
+  max-width: 45ch;
+  color: var(--arcade-sky-ink);
+  font-size: clamp(16px, 1.42vw, 20px);
+  font-weight: 600;
+}
+
+.discovery-badge,
+.discovery-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  color: #201c30;
+  background: var(--home-yellow);
+  box-shadow:
+    inset 0 2px #fff9,
+    0 3px #d6a63a75;
+}
+
+.discovery-badge {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.discovery-heading {
+  padding: 7px 13px;
+  border-radius: 15px;
+  font-size: clamp(22px, 2.8vw, 36px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.discovery-badge svg,
+.discovery-heading svg {
+  flex: none;
+}
+
+.discovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.discovery-hero .discovery-actions {
+  margin-top: 22px;
+}
+
+.discovery-diagram {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 9px 9px 17px;
+}
+
+.numpad-hero .discovery-diagram {
+  position: relative;
+  z-index: 0;
+}
+
+.numpad-hero .discovery-diagram::before {
+  position: absolute;
+  z-index: -1;
+  width: min(100%, 370px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffffff75, transparent 68%);
+  content: "";
+}
+
+.numpad-hero .numpad-diagram {
+  transform: rotate(9deg);
+}
+
+.discovery-callout,
+.discovery-panel {
+  min-width: 0;
+  display: grid;
+  gap: 11px;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: var(--border);
+  border-radius: 23px;
+  background: var(--arcade-paper);
+  box-shadow: var(--shadow);
+}
+
+.discovery-callout {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.discovery-callout h2,
+.discovery-panel h2:not(.discovery-heading) {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.1;
+}
+
+.discovery-callout p {
+  margin-top: 5px;
+}
+
+.discovery-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: #472979;
+  background: #ece0ff;
+  box-shadow:
+    inset 0 2px #fff7,
+    0 3px #a786df75;
+}
+
+.discovery-library > p {
+  margin-top: 11px;
+}
+.discovery-library > .cards {
+  margin-top: 16px;
+}
+
+.collection-hero {
+  border-color: #7164b4;
+  background:
+    radial-gradient(ellipse at 82% 41%, #b78aff87, transparent 59%),
+    linear-gradient(135deg, #211952, #4f3691 69%, #6551aa);
+  color: #fff;
+}
+
+.collection-hero p {
+  color: #efeaff;
+}
+
+.collection-art {
+  position: relative;
+  width: min(100%, 450px);
+  aspect-ratio: 1.65;
+  justify-self: center;
+}
+
+.collection-art img {
+  position: absolute;
+  width: 62%;
+  height: auto;
+  border: 3px solid #f2e6ff;
+  border-radius: 17px;
+  box-shadow:
+    0 4px #453279,
+    0 12px 22px #140d3c65;
+}
+
+.collection-art img:nth-child(1) {
+  left: 1%;
+  top: 13%;
+  transform: rotate(-13deg);
+}
+.collection-art img:nth-child(2) {
+  right: 1%;
+  top: 5%;
+  transform: rotate(12deg);
+}
+.collection-art img:nth-child(3) {
+  left: 22%;
+  bottom: 5%;
+  transform: rotate(-3deg);
+}
+
+.player-hero {
+  background:
+    radial-gradient(
+      ellipse at 80% 4%,
+      color-mix(in srgb, #bd94fb 52%, transparent),
+      transparent 54%
+    ),
+    linear-gradient(140deg, var(--arcade-lilac-surface), var(--arcade-paper));
+  border-color: var(--edge);
+}
+
+.player-hero p {
+  color: var(--muted);
+}
+
+.guide-jumps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.guide-jumps a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 52px;
+  padding: 9px 10px;
+  border: var(--border);
+  border-radius: 13px;
+  background: var(--arcade-paper);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  font-weight: 730;
+}
+
+.guide-jumps a:hover {
+  border-color: var(--accent);
+}
+.guide-jumps svg:first-child {
+  color: var(--arcade-lilac-ink);
+}
+
+.home-row-guide {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.home-row-guide ol {
+  margin: 15px 0 0;
+  padding-inline-start: 26px;
+  list-style: decimal;
+  color: var(--muted);
+}
+
+.home-row-guide li + li {
+  margin-top: 8px;
+}
+.home-row-guide li::marker {
+  color: var(--accent);
+  font-weight: 750;
+}
+
+.discovery-page kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: var(--border);
+  border-radius: 5px;
+  background: var(--arcade-field);
+  color: var(--fg);
+  font: 650 13px var(--mono);
+  white-space: nowrap;
+}
+
+.guide-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.guide-steps-grid .discovery-panel {
+  align-content: start;
+}
+.guide-steps-grid section:nth-child(2) .discovery-icon {
+  color: #225349;
+  background: #d1f2e6;
+}
+.guide-steps-grid section:nth-child(3) .discovery-icon {
+  color: #755010;
+  background: #fff0ba;
+}
+
+@media (min-width: 900px) {
+  .discovery-library .arcade-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1220px) {
+  .discovery-library .arcade-cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 840px) {
+  .guide-steps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .discovery-hero,
+  .home-row-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discovery-hero h1 {
+    font-size: clamp(38px, 9.7vw, 62px);
+  }
+  .discovery-diagram .numpad-diagram {
+    width: min(100%, 190px);
+  }
+  .collection-art {
+    width: min(100%, 315px);
+  }
+  .home-row-guide .discovery-diagram {
+    justify-self: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .guide-jumps a {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .guide-jumps svg:last-child {
+    display: none;
+  }
+}

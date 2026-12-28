@@ -1,0 +1,18 @@
+{
+  "name": "GenZTyping.games",
+  "origin": "https://genztyping.games",
+  "description": "Build typing speed and accuracy through browser games. Start with the numeric keypad collection.",
+  "pages": [
+    { "path": "/", "label": "Home", "icon": "pad", "header": true },
+    {
+      "path": "/how-to-play/",
+      "label": "How to Play",
+      "icon": "guide",
+      "header": true,
+      "footer": true
+    },
+    { "path": "/stats/", "label": "My Stats", "icon": "stats", "header": true },
+    { "path": "/about/", "label": "About", "footer": true },
+    { "path": "/privacy/", "label": "Privacy", "footer": true }
+  ]
+}

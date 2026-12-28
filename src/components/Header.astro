@@ -1,0 +1,140 @@
+---
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
+import {
+  thumbnail,
+  categories,
+  games,
+  categoryPath,
+  collectionPath,
+  gamePath,
+  site,
+} from "../config";
+const menus = [
+  {
+    label: "Games",
+    current:
+      Astro.url.pathname === "/" ||
+      games.some((game) => gamePath(game) === Astro.url.pathname),
+    links: [
+      { label: "All games", href: "/#games", icon: "pad", art: "" },
+      ...games.map((g) => ({
+        label: g.name,
+        href: gamePath(g),
+        art: g.id,
+        icon: g.icon,
+      })),
+    ],
+  },
+  ...categories.map((c) => ({
+    label: c.navLabel,
+    current: [categoryPath(c.id), collectionPath(c.id)].includes(
+      Astro.url.pathname,
+    ),
+    links: [
+      {
+        label: c.navLabel + " overview",
+        href: categoryPath(c.id),
+        icon: "keyboard",
+        art: "",
+      },
+      {
+        label: c.navLabel + " games",
+        href: collectionPath(c.id),
+        icon: "pad",
+        art: "",
+      },
+      { label: c.guide.label, href: c.guide.href, icon: "guide", art: "" },
+    ],
+  })),
+];
+---
+
+<header class="mast">
+  <div class="shell">
+    <div class="mast-row">
+      <Brand />
+      <details class="mobile-switch">
+        <summary aria-label="Main menu">
+          <Icon name="menu" />
+        </summary>
+      </details>
+      <nav class="mainnav" aria-label="Main navigation" id="navigation">
+        {menus.map((menu) => (
+          <details
+            class="navgroup"
+            data-current={menu.current ? "" : undefined}
+          >
+            <summary>
+              {menu.label}
+              <Icon name="chevron" size={14} />
+            </summary>
+            <div class="dropdown">
+              {menu.links.map((l) => (
+                <a href={l.href}>
+                  {l.art ? (
+                    <img
+                      src={thumbnail(l.art)}
+                      alt=""
+                      width="38"
+                      height="26"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <Icon name={l.icon} />
+                  )}
+                  <span>{l.label}</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        ))}
+        {site.pages
+          .filter((p) => p.header && p.path !== "/")
+          .map((p) => (
+            <a
+              href={p.path}
+              aria-current={Astro.url.pathname === p.path ? "page" : undefined}
+            >
+              {p.label}
+            </a>
+          ))}
+      </nav>
+      <div class="tools">
+        <button
+          class="iconbtn"
+          data-mute
+          disabled
+          aria-label="Toggle sound"
+          title="Toggle sound"
+        >
+          <span class="onicon">
+            <Icon name="sound" />
+          </span>
+          <span class="officon">
+            <Icon name="mute" />
+          </span>
+          <span class="sr-only" data-sound-label>
+            Sound on
+          </span>
+        </button>
+        <button
+          class="iconbtn theme"
+          data-theme-toggle
+          disabled
+          aria-label="Dark mode"
+          aria-pressed="false"
+          title="Switch to dark mode"
+        >
+          <span class="theme-moon">
+            <Icon name="moon" />
+          </span>
+          <span class="theme-sun">
+            <Icon name="sun" />
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

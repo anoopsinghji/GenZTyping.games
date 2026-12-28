@@ -1,0 +1,265 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import HeroArt from "../home/HeroArt.astro";
+import HomeGameCards from "../home/HomeGameCards.astro";
+import { categories, categoryGames, categoryPath } from "../config";
+import "../home/home.css";
+---
+
+<Base title="Free typing games" arcade>
+  <div class="arcade-home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-clouds" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <Icon name="bolt" size={16} /> THE TYPING ARCADE
+        </div>
+        <h1 id="hero-title">
+          Don’t just type.
+          <br />
+          <em>
+            Play better.
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 320 24"
+              preserveAspectRatio="none"
+            >
+              <path d="M5 17Q138-4 312 10M108 21q100-16 193-6" />
+            </svg>
+          </em>
+        </h1>
+        <p>
+          Free arcade games powered by your numeric keypad. Build speed and
+          accuracy, one round at a time.
+        </p>
+        <div class="hero-actions">
+          <a class="arcade-button lime-button" href="#games">
+            <Icon name="play" size={17} /> Play Free
+            <span class="button-end">
+              <Icon name="arrow" size={17} />
+            </span>
+          </a>
+          <a class="arcade-button guide-button" href="/how-to-play/">
+            How to play <Icon name="arrow" size={17} />
+          </a>
+        </div>
+        <ul class="hero-notes">
+          <li>
+            <span class="note-check" aria-hidden="true">
+              ✓
+            </span>{" "}
+            Free to play
+          </li>
+          <li>
+            <Icon name="keyboard" size={19} /> Numpad ready
+          </li>
+        </ul>
+      </div>
+      <HeroArt />
+    </section>
+    <section id="games" class="library" aria-labelledby="library-title">
+      <div class="library-head">
+        <div class="section-title">
+          <span class="section-icon">
+            <Icon name="pad" size={22} />
+          </span>
+          <h2 id="library-title">Game Library</h2>
+          <span class="library-sparkle" aria-hidden="true">
+            ✦
+          </span>
+        </div>
+        <nav aria-label="Game categories">
+          {categories.map((c) => (
+            <a class="category-chip" href={categoryPath(c.id)}>
+              <Icon name="keyboard" size={16} />
+              All {c.navLabel} Games <Icon name="arrow" size={16} />
+            </a>
+          ))}
+        </nav>
+      </div>
+      {categories.map((c) => (
+        <div>
+          {categories.length > 1 && <h3>{c.name}</h3>}
+          <HomeGameCards games={categoryGames(c.id)} />
+        </div>
+      ))}
+    </section>
+    <section class="daily-challenge" aria-labelledby="daily-title">
+      <div class="daily-copy">
+        <div class="eyebrow">
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0" />
+          </svg>
+          Daily Challenge
+        </div>
+        <h2 id="daily-title">Today's Challenge</h2>
+        <p class="daily-goal">Beat 60 seconds</p>
+        <p>Pick a game and see what you can score in a minute.</p>
+      </div>
+      <ul class="daily-chips">
+        <li>
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="14" r="7" />
+            <path d="M12 10v4l2 1m-2-8V3m-2 0h4m4 5 2-2" />
+          </svg>
+          <span>
+            <strong>60 sec</strong>Personal goal
+          </span>
+        </li>
+        <li>
+          <Icon name="pad" size={22} />
+          <span>
+            <strong>Any game</strong>Your choice
+          </span>
+        </li>
+        <li>
+          <Icon name="stats" size={22} />
+          <span>
+            <strong>New best</strong>Beat your record
+          </span>
+        </li>
+      </ul>
+      <div class="daily-action">
+        <div class="daily-decoration" aria-hidden="true">
+          <span>5</span>
+          <svg viewBox="0 0 72 72" width="62" height="62">
+            <path
+              d="M21 14H9v8c0 11 7 16 17 16m25-24h12v8c0 11-7 16-17 16"
+              fill="none"
+              stroke="#ffc149"
+              stroke-width="5"
+              stroke-linejoin="round"
+            />
+            <path d="M31 38h10v18h12v8H19v-8h12z" fill="#f3a328" />
+            <path d="M19 9h34v15c0 12-7 21-17 21s-17-9-17-21z" fill="#ffe276" />
+            <path
+              d="m36 16 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"
+              fill="#eea527"
+            />
+            <path
+              d="M23 13h22M23 17v7"
+              fill="none"
+              stroke="#fff4bc"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <a class="arcade-button lime-button" href="#games">
+          Play Now{" "}
+          <span class="button-end">
+            <Icon name="arrow" size={17} />
+          </span>
+        </a>
+      </div>
+    </section>
+    <section id="recent" hidden>
+      <h2>Recently played</h2>
+      <div class="recent-list"></div>
+    </section>
+    <section class="instructions">
+      <div>
+        <div class="eyebrow">
+          <Icon name="keyboard" size={18} /> QUICK START
+        </div>
+        <h2>How to play</h2>
+        <a class="textlink" href="/how-to-play/">
+          Player guide →
+        </a>
+      </div>
+      <div class="steps">
+        <p>
+          <strong>Connect your keypad</strong>Use a physical numeric keypad with
+          Num Lock on.
+        </p>
+        <p>
+          <strong>Pick your game</strong>Start on Beginner and type each code as
+          it appears.
+        </p>
+        <p>
+          <strong>Beat your best</strong>Chain accurate entries and track your
+          progress in My Stats.
+        </p>
+      </div>
+    </section>
+    <section class="faq">
+      <h2>Common questions</h2>
+      <details>
+        <summary>Can I play on a laptop?</summary>
+        <p>
+          Yes. Use a built-in numeric keypad or connect a USB or Bluetooth
+          keypad. The games recognize physical numpad keys.
+        </p>
+      </details>
+      <details>
+        <summary>Where are my scores saved?</summary>
+        <p>
+          Your scores and achievements stay in this browser. Visit My Stats to
+          review recent rounds.
+        </p>
+      </details>
+      <details>
+        <summary>How do I choose a difficulty?</summary>
+        <p>
+          Select a starting level on the game page. Beginner starts with single
+          digits. Adaptive practice revisits keys you find difficult.
+        </p>
+      </details>
+    </section>
+  </div>
+  <script>
+    import { read } from "../storage";
+    import { thumbnail, games, gamePath } from "../config";
+    function renderRecent() {
+      const root = document.querySelector<HTMLElement>("#recent")!;
+      const list = root.querySelector(".recent-list")!;
+      list.replaceChildren();
+      for (const id of [...new Set(read().recent.map((r) => r.game))].slice(
+        0,
+        3,
+      )) {
+        const g = games.find((g) => g.id === id);
+        if (!g) continue;
+        const a = document.createElement("a");
+        a.href = gamePath(g);
+        const img = document.createElement("img");
+        img.src = thumbnail(id);
+        img.alt = "";
+        img.width = 64;
+        img.height = 32;
+        img.loading = "lazy";
+        a.append(img, g.name + " →");
+        list.append(a);
+      }
+      root.hidden = !list.children.length;
+    }
+    renderRecent();
+    window.addEventListener("pageshow", renderRecent);
+    window.addEventListener("storage", renderRecent);
+  </script>
+</Base>

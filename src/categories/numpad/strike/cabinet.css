@@ -1,0 +1,293 @@
+#cabinet[data-id="digit-strike"] {
+  --strike-cyan: #72efff;
+  --strike-line: #345579;
+  --game-accent: #00e5ff !important;
+}
+[data-id="digit-strike"] .play-console {
+  background: #080d1f;
+  border: 1px solid #385574;
+  border-radius: 13px;
+  color: #f4f7ff;
+}
+[data-id="digit-strike"] .hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 14px;
+  background: #10192c;
+  color: #c4d9ed;
+  padding: 8px 16px;
+  font: 600 clamp(11px, 1vw, 15px)/1.4 var(--mono);
+  border-top: 2px solid #58c7e8;
+}
+[data-id="digit-strike"] #score {
+  background: #080d1f url("/art/strike/hud.webp") center/100% 100% no-repeat;
+  color: var(--strike-cyan);
+  padding: 9px 19px;
+  font-weight: 700;
+  min-width: 104px;
+  text-align: center;
+}
+[data-id="digit-strike"] #combo {
+  color: #ffc780;
+}
+[data-id="digit-strike"] #surface {
+  isolation: isolate;
+  overflow: hidden;
+  background: #080d1f;
+}
+[data-id="digit-strike"] #surface::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  background:
+    linear-gradient(#080d1f26, #080d1f14),
+    url("/art/strike/arena.webp") center/cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion])
+    [data-id="digit-strike"]
+    .strike-active
+    #surface::before {
+    animation: strike-drift 16s ease-in-out infinite alternate;
+  }
+  @keyframes strike-drift {
+    to {
+      transform: translateX(3px) scale(1.009);
+    }
+  }
+  html:not([data-reduce-motion])
+    [data-id="digit-strike"]
+    .overlay:not([hidden])
+    h2 {
+    animation: strike-reveal 0.18s ease-out;
+  }
+  @keyframes strike-reveal {
+    from {
+      opacity: 0.5;
+      transform: translateY(3px);
+    }
+  }
+}
+[data-id="digit-strike"] #surface canvas {
+  image-rendering: auto;
+}
+[data-id="digit-strike"] .cover {
+  align-content: center;
+  justify-items: start;
+  text-align: left;
+  padding: clamp(18px, 5vw, 94px);
+  background-image:
+    linear-gradient(90deg, #080d1ff5 0%, #080d1fd6 32%, #080d1f17 76%),
+    url("/art/strike/cover.webp");
+  background-size: cover;
+  background-position: center;
+}
+[data-id="digit-strike"] .strike-genre {
+  font: 600 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #7af2ff;
+}
+[data-id="digit-strike"] .cover h2 {
+  font-size: clamp(35px, 6.3vw, 92px);
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+  color: white;
+}
+[data-id="digit-strike"] .cover p {
+  max-width: 34ch;
+  color: #dce7f5;
+}
+[data-id="digit-strike"] .cover .keypad-hint {
+  margin-top: 6px;
+  color: #a6c4df;
+}
+[data-id="digit-strike"] .primary {
+  border: 1px solid #a1f6ff;
+  background: #61e7f7;
+  color: #051322;
+  box-shadow: 0 3px 0 #206b87;
+  border-radius: 6px;
+}
+[data-id="digit-strike"] .overlay {
+  background:
+    linear-gradient(110deg, #080d1ff2, #101934e6),
+    url("/art/strike/cover.webp") center/cover;
+  border: 1px solid #325173;
+}
+[data-id="digit-strike"] .overlay h2 {
+  color: #f0fbff;
+}
+[data-id="digit-strike"] .results {
+  gap: 6px 16px;
+  margin: 3px 0;
+}
+[data-id="digit-strike"] .results div {
+  border-left: 2px solid #37537b;
+  padding-left: 8px;
+  color: #b2c3db;
+  font-size: 12px;
+}
+[data-id="digit-strike"] .results b {
+  color: #85f2ff;
+}
+#strike-exit {
+  font-size: 12px;
+  color: #a2c6e5;
+  text-decoration: underline;
+}
+[data-id="digit-strike"] .cabinet-controls {
+  position: relative;
+  background: #10192c;
+  gap: 5px;
+}
+[data-id="digit-strike"] .cabinet-controls .secondary {
+  background: #16263f;
+  color: #e4f5ff;
+  border: 1px solid #395773;
+}
+[data-id="digit-strike"] .notice {
+  color: #9df0ff;
+}
+#strike-mixer summary {
+  list-style: none;
+}
+#strike-mixer > div {
+  position: absolute;
+  z-index: 4;
+  right: 8px;
+  bottom: calc(100% + 3px);
+  width: 215px;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #4b759a;
+  border-radius: 9px;
+  background: #10192c;
+}
+#strike-mixer label {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  align-items: center;
+  color: #e5f7ff;
+  font: 12px var(--mono);
+}
+#strike-mixer input {
+  min-width: 0;
+  accent-color: #4ee1fa;
+}
+[data-id="digit-strike"] .play-console:fullscreen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+@media (max-width: 660px) {
+  [data-id="digit-strike"] .hud {
+    flex-wrap: wrap;
+    justify-content: start;
+    padding: 4px 9px;
+    gap: 3px 10px;
+  }
+  [data-id="digit-strike"] #score {
+    padding: 5px 10px;
+    min-width: 70px;
+  }
+}
+@media (max-height: 530px) {
+  [data-id="digit-strike"] .cover {
+    padding: 10px 4%;
+    gap: 2px;
+  }
+  [data-id="digit-strike"] .cover h2 {
+    font-size: 28px;
+  }
+  [data-id="digit-strike"] .cover .primary {
+    margin-top: 2px;
+  }
+  [data-id="digit-strike"] .hud {
+    padding-block: 2px;
+  }
+  [data-id="digit-strike"] .strike-genre {
+    display: none;
+  }
+}
+
+[data-id="digit-strike"] .hud {
+  gap: 0;
+  padding: 4px 8px;
+  align-items: stretch;
+}
+.strike-stat {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  padding: 3px clamp(6px, 1.1vw, 20px);
+  border-right: 1px solid #334762;
+}
+.strike-stat:last-child {
+  border: 0;
+}
+.strike-stat:has(#difficulty) {
+  flex: 1.6;
+}
+.strike-stat small,
+.strike-stat strong {
+  display: block;
+  white-space: nowrap;
+}
+.strike-stat small {
+  font: 600 10px/1.25 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a8bad2;
+}
+.strike-stat strong {
+  font: 650 clamp(13px, 1.35vw, 20px)/1.25 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: #e8f8ff;
+}
+[data-id="digit-strike"] .strike-stat:has(#score) {
+  background: url("/art/strike/hud.webp") center/100% 100% no-repeat;
+  border: 0;
+  padding-inline: 18px;
+}
+[data-id="digit-strike"] #score {
+  min-width: 0;
+  padding: 0;
+  background: none;
+  text-align: left;
+}
+#score strong {
+  color: #76eeff;
+}
+#combo strong {
+  color: #ffc280;
+}
+@media (max-width: 680px) {
+  [data-id="digit-strike"] .hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 3px;
+  }
+  .strike-stat {
+    padding: 2px 5px;
+  }
+  .strike-stat small {
+    font-size: 9px;
+  }
+  .strike-stat strong {
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) {
+  .strike-stat small {
+    font-size: 9px;
+  }
+  .strike-stat strong {
+    font-size: 12px;
+  }
+  .strike-stat {
+    padding-block: 1px;
+  }
+}

@@ -1,0 +1,103 @@
+---
+import GameGuide from "../../../../components/GameGuide.astro";
+import Base from "../../../../layouts/Base.astro";
+import Icon from "../../../../components/Icon.astro";
+import { rescue } from "../../../../config/games";
+import { breadcrumbs } from "../../../../config";
+import "../../../../categories/numpad/rescue/rescue.css";
+import "../../../../arcade/game.css";
+---
+
+<Base
+  title="Save the Penguin — Numpad Rescue | Free 10-key game"
+  description={rescue.desc}
+  game={rescue}
+  crumbs={breadcrumbs("numpad", true, rescue)}
+>
+  <article class="rescue" data-state="loading">
+    <div class="rescue-console">
+      <div
+        class="rescue-stage"
+        tabindex="0"
+        role="region"
+        aria-label="Penguin rescue playfield"
+      >
+        <canvas aria-label="Sharks approach the penguin from the right. Their number codes are also listed below."></canvas>
+        <div class="rescue-panel">
+          <div class="rescue-dialog">
+            <h2 id="res-heading">Preparing the floe…</h2>
+            <p id="res-copy" aria-live="polite">
+              Loading the arctic scene.
+            </p>
+            <dl id="res-results" hidden></dl>
+            <div class="rescue-actions">
+              <button id="res-start" class="primary" hidden>
+                Start game
+              </button>
+              <button id="res-restart" hidden>
+                Restart run
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="game-sidebar" aria-labelledby="rescue-stats-title">
+        <div class="game-sidebar-heading">
+          <h2 id="rescue-stats-title">Live stats</h2>
+          <p>Save the Penguin</p>
+        </div>
+        <div class="rescue-hud">
+          <dl>
+            {[
+              ["Score", "0", "star"],
+              ["Lives", "3 / 3", "shield"],
+              ["Wave", "01", "waves"],
+              ["Combo", "×1", "flame"],
+              ["Best", "0", "trophy"],
+            ].map(([label, initial, icon]) => (
+              <div class="game-stat" data-stat-icon={icon}>
+                <dt>
+                  <span class="game-stat-icon" aria-hidden="true">
+                    <Icon name={icon} size={20} />
+                  </span>
+                  {label}
+                </dt>
+                <dd id={"res-" + label.toLowerCase()}>{initial}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="rescue-tools">
+            <button id="res-sound" aria-pressed="true">
+              <span class="sound-on-icon">
+                <Icon name="sound" size={16} />
+              </span>
+              <span class="sound-off-icon">
+                <Icon name="mute" size={16} />
+              </span>
+              <span id="res-sound-label">Sound on</span>
+            </button>
+            <button id="res-music" aria-pressed="false">
+              Music
+            </button>
+            <button id="res-pause" disabled>
+              Pause
+            </button>
+            <button id="res-fullscreen" aria-pressed="false" hidden>
+              Fullscreen
+            </button>
+          </div>
+        </div>
+        <div class="rescue-strip">
+          <span id="res-feedback" role="status">
+            Physical numpad · Num Lock on
+          </span>
+          <span id="res-targets" aria-label="Active shark codes"></span>
+        </div>
+      </aside>
+    </div>
+  </article>
+  <GameGuide game={rescue} slot="game-info" />
+</Base>
+<script>
+  import "../../../../categories/numpad/rescue/play";
+</script>

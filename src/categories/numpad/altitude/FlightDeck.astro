@@ -1,0 +1,484 @@
+---
+import "./fonts.css";
+import gameStyles from "./styles.css?raw";
+---
+
+<altitude-rush-game>
+  <template shadowrootmode="open">
+    <style set:html={gameStyles} />
+    <div class="page-shell">
+      <section class="game-layout" aria-label="Altitude Rush Game">
+        <!-- Hero Arena Column -->
+        <div class="arena-column">
+          <div
+            id="arena-stage"
+            class="arena-stage"
+            tabindex="0"
+            role="application"
+            aria-label="Altitude Rush Sky Arena"
+          >
+            <canvas id="arena-canvas" aria-hidden="true"></canvas>
+
+            <!-- Top HUD Pills -->
+            <div class="hud-bar">
+              <div class="hud-pill">
+                <span class="hud-label">Score</span>
+                <span id="hud-score" class="hud-value tabular">
+                  0
+                </span>
+              </div>
+              <div class="hud-pill hud-pill--mult">
+                <span class="hud-label">Mult</span>
+                <span id="hud-mult" class="hud-value tabular">
+                  1.00x
+                </span>
+              </div>
+              <div
+                id="hud-combo-pill"
+                class="hud-pill hud-pill--combo"
+                data-tier="0"
+              >
+                <span class="hud-label">Combo</span>
+                <span id="hud-combo" class="hud-value tabular">
+                  0
+                </span>
+                <span id="hud-combo-badge" class="combo-badge" hidden>
+                  ON FIRE
+                </span>
+              </div>
+              <div class="hud-pill">
+                <span class="hud-label">Acc</span>
+                <span id="hud-acc" class="hud-value tabular">
+                  100%
+                </span>
+              </div>
+              <div class="hud-pill hud-pill--best">
+                <span class="hud-label">Best</span>
+                <span id="hud-best" class="hud-value tabular">
+                  0
+                </span>
+              </div>
+            </div>
+
+            <!-- Compact Live Multiplier & Storm Warning (Top-Left) -->
+            <div id="center-mult-wrap" class="center-mult-wrap" hidden>
+              <div class="mult-pill-row">
+                <div id="center-mult-val" class="center-mult-val">
+                  1.00x
+                </div>
+                <div class="unbanked-chip">
+                  Unbanked{" "}
+                  <span id="unbanked-val" class="tabular">
+                    0 pts
+                  </span>
+                </div>
+              </div>
+              <div id="storm-warning-pill" class="storm-warning-pill" hidden>
+                ⚡ Storm approaching!
+              </div>
+            </div>
+
+            <!-- Countdown 3-2-1 -->
+            <div id="countdown-overlay" class="countdown-overlay" hidden>
+              <div id="countdown-num" class="countdown-num">
+                3
+              </div>
+              <div class="countdown-label">Fingers on 4 · 5 · 6</div>
+            </div>
+
+            <!-- Compact Bottom Dock: Flight Code Pill + Bank & Land CTA -->
+            <div id="flight-controls" class="flight-controls" hidden>
+              <div id="flight-code-pill" class="flight-code-pill">
+                <span class="code-kicker">Code</span>
+                <div
+                  id="code-digits"
+                  class="code-digits"
+                  aria-live="polite"
+                ></div>
+              </div>
+
+              <button id="bank-btn" class="bank-btn" type="button">
+                <span class="bank-btn-label">BANK &amp; LAND</span>
+                <span id="bank-btn-val" class="bank-btn-val tabular">
+                  +0
+                </span>
+                <span class="bank-btn-hint">[↵]</span>
+              </button>
+            </div>
+
+            <!-- Start Menu Overlay -->
+            <div id="menu-overlay" class="stage-overlay">
+              <div class="overlay-card">
+                <div class="title-badge">✈️ Numpad Speed-Typing Flight</div>
+                <h2 class="game-title">Altitude Rush</h2>
+                <p class="game-subtitle">
+                  Type flight codes fast to climb and multiply your score —
+                  press Enter to Bank &amp; Land before the storm hits!
+                </p>
+
+                <div
+                  class="difficulty-row"
+                  role="group"
+                  aria-label="Select difficulty"
+                >
+                  <button
+                    class="diff-btn"
+                    type="button"
+                    data-difficulty="rookie"
+                    aria-pressed="false"
+                  >
+                    <strong>Rookie</strong>
+                    <span>3–4 digits · Calm</span>
+                  </button>
+                  <button
+                    class="diff-btn is-active"
+                    type="button"
+                    data-difficulty="pilot"
+                    aria-pressed="true"
+                  >
+                    <strong>Pilot</strong>
+                    <span>3–5 digits · Balanced</span>
+                  </button>
+                  <button
+                    class="diff-btn"
+                    type="button"
+                    data-difficulty="captain"
+                    aria-pressed="false"
+                  >
+                    <strong>Captain</strong>
+                    <span>4–6 digits · High risk</span>
+                  </button>
+                </div>
+
+                <button id="start-btn" class="primary-cta" type="button">
+                  Start Flight ✈️
+                </button>
+
+                <div class="menu-meta-row">
+                  <span>
+                    Best Banked:{" "}
+                    <strong id="menu-best-score" class="tabular">
+                      0
+                    </strong>
+                  </span>
+                  <span>No numpad? Top-row 0–9 works too.</span>
+                </div>
+
+                <div class="menu-steps">
+                  <div class="menu-step">
+                    <b>1. Type Codes</b>
+                    Hit digits 0–9 fast to surge higher &amp; stack combos.
+                  </div>
+                  <div class="menu-step">
+                    <b>2. Watch Skies</b>
+                    Dark clouds &amp; wind streaks warn of a coming storm.
+                  </div>
+                  <div class="menu-step">
+                    <b>3. Press Enter</b>
+                    Bank &amp; Land safely before the storm sweeps in!
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results Overlay -->
+            <div id="results-overlay" class="stage-overlay" hidden>
+              <div class="overlay-card results-card">
+                <div class="results-head">
+                  <span
+                    id="results-icon"
+                    class="results-icon"
+                    aria-hidden="true"
+                  >
+                    ✈️
+                  </span>
+                  <h2 id="results-title" class="results-title">
+                    Smooth Landing!
+                  </h2>
+                </div>
+                <p id="results-subtitle" class="results-subtitle">
+                  Points safely banked to your flight log.
+                </p>
+
+                <div class="results-hero-score">
+                  <span
+                    id="results-primary-label"
+                    class="results-primary-label"
+                  >
+                    POINTS BANKED
+                  </span>
+                  <span
+                    id="results-primary-value"
+                    class="results-primary-value tabular"
+                  >
+                    +0
+                  </span>
+                </div>
+
+                <div class="results-grid">
+                  <div class="res-stat">
+                    <span>Multiplier</span>
+                    <strong id="res-mult" class="tabular">
+                      1.00x
+                    </strong>
+                  </div>
+                  <div class="res-stat">
+                    <span>Codes</span>
+                    <strong id="res-codes" class="tabular">
+                      0
+                    </strong>
+                  </div>
+                  <div class="res-stat">
+                    <span>Digits</span>
+                    <strong id="res-digits" class="tabular">
+                      0
+                    </strong>
+                  </div>
+                  <div class="res-stat">
+                    <span>Accuracy</span>
+                    <strong id="res-acc" class="tabular">
+                      100%
+                    </strong>
+                  </div>
+                  <div class="res-stat">
+                    <span>Digits / Min</span>
+                    <strong id="res-dpm" class="tabular">
+                      0
+                    </strong>
+                  </div>
+                  <div class="res-stat">
+                    <span>Best Combo</span>
+                    <strong id="res-combo" class="tabular">
+                      0
+                    </strong>
+                  </div>
+                </div>
+
+                <div class="coaching-box">
+                  <strong>Pilot Coach:</strong>{" "}
+                  <span id="res-tip">Keep your fingers resting on 4-5-6!</span>
+                </div>
+
+                <div class="heatmap-section">
+                  <div class="heatmap-title">
+                    <span>Flight Digit Heatmap (0–9)</span>
+                    <span class="heatmap-legend">
+                      🟢 Fast · 🔵 OK · 🔴 Needs practice
+                    </span>
+                  </div>
+                  <div id="res-heatmap" class="heatmap-grid"></div>
+                </div>
+
+                <div
+                  class="difficulty-row"
+                  role="group"
+                  aria-label="Next flight difficulty"
+                >
+                  <button
+                    class="diff-btn"
+                    type="button"
+                    data-difficulty="rookie"
+                    aria-pressed="false"
+                  >
+                    <strong>Rookie</strong>
+                    <span>3–4 digits</span>
+                  </button>
+                  <button
+                    class="diff-btn is-active"
+                    type="button"
+                    data-difficulty="pilot"
+                    aria-pressed="true"
+                  >
+                    <strong>Pilot</strong>
+                    <span>3–5 digits</span>
+                  </button>
+                  <button
+                    class="diff-btn"
+                    type="button"
+                    data-difficulty="captain"
+                    aria-pressed="false"
+                  >
+                    <strong>Captain</strong>
+                    <span>4–6 digits</span>
+                  </button>
+                </div>
+
+                <button id="fly-again-btn" class="primary-cta" type="button">
+                  Fly Again ↵
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile / Tablet Tappable On-Screen Numpad -->
+          <div class="mobile-numpad-wrap" aria-label="On-screen numpad">
+            <div class="numpad-grid"></div>
+            <p class="numpad-tip">
+              Tap digits to boost · Tap <strong>BANK ↵</strong> to land safely
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Sidebar (Session & Lifetime Flight Log) -->
+        <aside class="side-panel" aria-label="Flight log and typing stats">
+          <div class="side-card side-card--log">
+            <div class="flight-log-header">
+              <h2 class="side-card-title">
+                <span>Session Flight Log</span>
+                <span id="active-diff-note" class="side-card-sub">
+                  Pilot · Balanced
+                </span>
+              </h2>
+              <button
+                id="mute-btn"
+                class="mute-btn"
+                type="button"
+                aria-pressed="false"
+                aria-label="Toggle sound"
+                aria-describedby="mute-label"
+                title="Toggle flight sound"
+              >
+                <span id="mute-icon" aria-hidden="true">
+                  🔊
+                </span>
+                <span id="mute-label" hidden>
+                  Sound On
+                </span>
+              </button>
+            </div>
+            <div class="stat-list">
+              <div class="stat-box">
+                <span>Session Banked</span>
+                <strong id="stat-session-total" class="tabular">
+                  0
+                </strong>
+              </div>
+              <div class="stat-box">
+                <span>Flights / Landed</span>
+                <strong class="tabular">
+                  <span id="stat-session-flights">0</span> /{" "}
+                  <span id="stat-session-landings">0</span>
+                </strong>
+              </div>
+              <div class="stat-box">
+                <span>Session Best Mult</span>
+                <strong id="stat-session-mult" class="tabular">
+                  1.00x
+                </strong>
+              </div>
+              <div class="stat-box">
+                <span>All-Time Best</span>
+                <strong id="stat-best-score" class="tabular">
+                  0
+                </strong>
+              </div>
+              <div class="stat-box">
+                <span>Best Speed (DPM)</span>
+                <strong id="stat-best-dpm" class="tabular">
+                  0
+                </strong>
+              </div>
+              <div class="stat-box">
+                <span>Best Accuracy</span>
+                <strong id="stat-best-acc" class="tabular">
+                  0%
+                </strong>
+              </div>
+            </div>
+
+            <div class="heatmap-section side-heatmap-section">
+              <div class="heatmap-title">
+                <span>Your 0–9 Skill Heatmap</span>
+              </div>
+              <div
+                id="side-heatmap"
+                class="heatmap-grid heatmap-grid--side"
+              ></div>
+              <div class="side-heatmap-legend">
+                🟢 Fast · 🔵 OK · 🔴 Needs practice
+              </div>
+            </div>
+
+            <div class="keyboard-focus-note">
+              <strong>Typing Focus:</strong> Rest fingers on{" "}
+              <strong>4 · 5 · 6</strong> (or use top-row <strong>0–9</strong>)
+              and press <strong>Enter</strong> to Bank &amp; Land.
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Compact Educational & FAQ Section -->
+      <section class="info-section" aria-label="About Altitude Rush">
+        <article class="info-card">
+          <h2>How to Play</h2>
+          <ol>
+            <li>
+              Pick <strong>Rookie</strong>, <strong>Pilot</strong>, or{" "}
+              <strong>Captain</strong> and launch off the runway.
+            </li>
+            <li>
+              Type each glowing flight code using your physical{" "}
+              <strong>numpad</strong> or top-row 0–9 keys.
+            </li>
+            <li>
+              Watch the sky and press <strong>Enter</strong> before the storm
+              arrives to lock in <em>Unbanked Points × Multiplier</em>!
+            </li>
+          </ol>
+        </article>
+
+        <article class="info-card">
+          <h2>Why Numpad Practice Helps</h2>
+          <p>
+            Fast, accurate 10-key typing builds muscle memory around the{" "}
+            <strong>4-5-6 home row</strong>—essential for spreadsheets,
+            accounting, coding, data entry, and everyday keyboard speed.
+          </p>
+          <p>
+            Altitude Rush quietly tracks your slowest or error-prone digits and
+            weaves them into later flight codes so every round sharpens your
+            weak keys.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h2>Quick FAQs</h2>
+          <details class="faq-item" open>
+            <summary>Is this a gambling game?</summary>
+            <p>
+              No! Altitude Rush is 100% free numpad typing practice with game
+              score points only—no real money, betting, or prizes.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What if my laptop has no numpad?</summary>
+            <p>
+              Top-row number keys (0–9) work seamlessly on laptops without a
+              dedicated numpad.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why doesn't Backspace erase mistakes?</summary>
+            <p>
+              Clean accuracy matters on the numpad. A wrong key causes brief
+              turbulence, and typing the right digit immediately keeps you
+              flying.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Where are my scores saved?</summary>
+            <p>
+              Everything is saved locally in your browser via localStorage—no
+              account or sign-in needed.
+            </p>
+          </details>
+        </article>
+      </section>
+    </div>
+  </template>
+</altitude-rush-game>
+
+<script>
+  import "./main";
+</script>

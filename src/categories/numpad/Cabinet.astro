@@ -1,0 +1,224 @@
+---
+import "./strike/cabinet.css";
+import "./rush/cabinet.css";
+import "./drop/cabinet.css";
+import { collectionPath, thumbnail } from "../../config";
+import { levels } from "../../shared/session";
+import type { Game } from "../../config";
+import Icon from "../../components/Icon.astro";
+interface Props {
+  game: Game;
+}
+const { game } = Astro.props;
+const rush = game.id === "number-rush";
+const strike = game.id === "digit-strike";
+const drop = game.id === "digit-drop";
+const mixerPrefix = rush ? "rush" : "drop";
+const stats = strike
+  ? [
+      ["score", "Score", "0", "star", "Score "],
+      ["strike-best", "Best", "0", "trophy", "Best "],
+      ["combo", "Combo", "0", "flame", "Combo "],
+      ["strike-accuracy", "Accuracy", "—", "cross", "Accuracy "],
+      ["difficulty", "Stage", levels[0], "flag"],
+      ["resource", "Shields", "3/3", "shield", "Shields "],
+      ["timer", "Time", "0:00", "clock"],
+    ]
+  : rush
+    ? [
+        ["score", "Score", "0", "star", "Score "],
+        ["combo", "Combo", "0", "flame", "Combo "],
+        ["rush-accuracy", "Accuracy", "—", "cross", "Accuracy "],
+        ["resource", "Race progress", "58 km/h · 0%", "bolt"],
+        ["difficulty", "Stage", levels[0], "flag"],
+        ["timer", "Time", "0:00", "clock"],
+      ]
+    : [
+        ["score", "Score", "0", "star", "Score "],
+        ["drop-best", "Best", "0", "trophy", "Best "],
+        ["combo", "Combo", "0", "flame", "Combo "],
+        ["drop-accuracy", "Accuracy", "—", "cross", "Accuracy "],
+        ["difficulty", "Stage", levels[0], "flag"],
+        ["resource", "Stack", "0/6", "stack", "Stack "],
+        ["timer", "Time", "0:00", "clock"],
+      ];
+---
+
+<article
+  class="play-cabinet"
+  id="cabinet"
+  data-id={game.id}
+  style={"--game-accent:" + game.color}
+>
+  <div class="play-console">
+    <div
+      class="arena"
+      tabindex="0"
+      id="arena"
+      role="region"
+      aria-label={game.name + " game area"}
+    >
+      <div id="surface"></div>
+      <div
+        id="cover"
+        class="cover"
+        style={
+          strike || rush || drop
+            ? undefined
+            : "background-image:linear-gradient(0deg,#080c14c9,#080c1466 76%),url(" +
+              thumbnail(game.id) +
+              ")"
+        }
+      >
+        <div class="cabinet-intro">
+          {strike && (
+            <span class="strike-genre">
+              {game.name} · {game.genre}
+            </span>
+          )}
+          <h2>{strike ? game.goal : game.name}</h2>
+          <p>
+            {strike
+              ? "Type each target code to fire. Protect your three shields."
+              : rush
+                ? "Type each dashboard code to accelerate. Finish a code for a boost."
+                : "Type the codes on falling blocks. Keep every stack below six."}
+          </p>
+          <p class="keypad-hint">
+            <Icon name="keyboard" size={15} /> Physical keypad · Num Lock on
+          </p>
+          <button id="start" class="primary">
+            ▶ Start game
+          </button>
+        </div>
+      </div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="cabinet-dialog">
+          <h2 id="message" aria-live="polite"></h2>
+          <p id="submessage"></p>
+          <div id="results" class="results"></div>
+          <button hidden id="continue" class="primary"></button>
+          {strike && (
+            <a id="strike-exit" hidden href={collectionPath(game.category)}>
+              Back to games
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+    <aside class="game-sidebar" aria-labelledby="live-stats-title">
+      <div class="game-sidebar-heading">
+        <h2 id="live-stats-title">Live stats</h2>
+        <p>{game.name}</p>
+      </div>
+      <div class="hud">
+        {stats.map(([id, label, initial, icon, prefix]) => (
+          <div class="game-stat" data-stat-icon={icon}>
+            <span class="game-stat-icon">
+              <Icon name={icon} size={20} />
+            </span>
+            <span id={prefix ? id : undefined} data-prefix={prefix}>
+              <small>{prefix ?? label}</small>
+              <strong id={prefix ? undefined : id}>{initial}</strong>
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="cabinet-controls">
+        <div class="actions">
+          <button class="secondary" id="pause" disabled>
+            Pause
+          </button>
+          <button class="secondary" id="restart" disabled>
+            Restart
+          </button>
+          <button class="secondary" id="full">
+            Fullscreen
+          </button>
+          {strike ? (
+            <details id="strike-mixer">
+              <summary class="secondary">Audio</summary>
+              <div>
+                <button type="button" class="secondary" id="strike-mute">
+                  Sound on
+                </button>
+                <label>
+                  Effects{" "}
+                  <input
+                    type="range"
+                    id="strike-effects"
+                    min="0"
+                    max="100"
+                    step="1"
+                  />
+                </label>
+                <label>
+                  Music{" "}
+                  <input
+                    type="range"
+                    id="strike-music"
+                    min="0"
+                    max="100"
+                    step="1"
+                  />
+                </label>
+                <label>
+                  Engine{" "}
+                  <input
+                    type="range"
+                    id="strike-engine"
+                    min="0"
+                    max="100"
+                    step="1"
+                  />
+                </label>
+              </div>
+            </details>
+          ) : (
+            <details id={mixerPrefix + "-mixer"}>
+              <summary class="secondary">Audio</summary>
+              <div class={mixerPrefix + "-mix-controls"}>
+                <button
+                  type="button"
+                  class="secondary"
+                  id={mixerPrefix + "-mute"}
+                >
+                  Sound on
+                </button>
+                <label>
+                  Effects{" "}
+                  <input
+                    id={mixerPrefix + "-effects"}
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="1"
+                  />
+                </label>
+                <label>
+                  Music{" "}
+                  <input
+                    id={mixerPrefix + "-music"}
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="1"
+                  />
+                </label>
+              </div>
+            </details>
+          )}
+          <a class="session-settings-link" href="#game-settings">
+            <Icon name="keyboard" size={16} /> Game settings
+          </a>
+        </div>
+        <p id="notice" class="notice" role="status">
+          Numpad 0–9 · Esc to pause
+        </p>
+      </div>
+    </aside>
+  </div>
+</article>
+<script>
+  import "./cabinet";
+</script>

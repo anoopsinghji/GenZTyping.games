@@ -1,0 +1,17 @@
+---
+import { brand } from "../config";
+---
+
+<a class="brand" href="/" aria-label={brand}>
+  <img
+    class="brand-mark"
+    src="/art/genz-keycap.webp"
+    width="40"
+    height="40"
+    alt=""
+  />
+  <span>
+    {brand.slice(0, brand.lastIndexOf("."))}
+    <b>{brand.slice(brand.lastIndexOf("."))}</b>
+  </span>
+</a>

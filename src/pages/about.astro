@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { brand, cabinetGames, gamePath, type CabinetId } from "../config";
+import "../arcade/discovery.css";
+import "../arcade/info.css";
+
+const practice = {
+  "digit-strike": "Builds target recognition.",
+  "number-rush": "Rewards sustained accuracy under time pressure.",
+  "digit-drop": "Trains you to prioritize codes as the board fills up.",
+} satisfies Record<CabinetId, string>;
+---
+
+<Base title="About the typing platform" arcade>
+  <article class="discovery-page site-info">
+    <header class="discovery-hero info-hero about-hero">
+      <div class="discovery-copy">
+        <h1>
+          About <span>{brand}</span>
+        </h1>
+        <p>
+          A browser-based typing platform where you build skill through play.
+          The first collection focuses on numeric keypad speed, accuracy and
+          coordination.
+        </p>
+        <div class="discovery-actions">
+          <a class="arcade-button lime-button" href="/#games">
+            <Icon name="pad" size={20} /> Explore the games
+            <Icon name="arrow" size={18} />
+          </a>
+        </div>
+      </div>
+      <div class="info-emblem" aria-hidden="true">
+        <div class="info-emblem-tile">
+          <img src="/art/genz-keycap.webp" width="120" height="120" alt="" />
+        </div>
+      </div>
+    </header>
+    <section class="info-section" aria-labelledby="practice-title">
+      <h2 class="discovery-heading" id="practice-title">
+        <Icon name="pad" size={23} /> Three ways to practice
+      </h2>
+      <div class="practice-grid">
+        {cabinetGames.map((game) => (
+          <a class="discovery-panel practice-card" href={gamePath(game)}>
+            <img
+              src={`/art/library/${game.id}-384.webp`}
+              srcset={`/art/library/${game.id}-384.webp 384w, /art/library/${game.id}-768.webp 768w`}
+              sizes="(min-width: 1360px) 414px, (min-width: 681px) 32vw, 94vw"
+              width="768"
+              height="432"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+            <div class="practice-copy">
+              <div>
+                <h3>{game.name}</h3>
+                <p>{practice[game.id]}</p>
+              </div>
+              <span class="practice-arrow" aria-hidden="true">
+                <Icon name="arrow" size={21} />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</Base>
